@@ -4,6 +4,22 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循[语义化版本规范](README.md)。各条目末尾的短哈希为对应提交，可在 Git 历史中溯源。
 
+## [2.0.11] - 2026-12-01
+
+针对 #34：客户端安装不再强制 `numpy<2.4.0`，避免与用户项目已有 numpy 版本冲突。
+
+### 变更
+
+- 客户端安装（`easyths`）依赖收敛为 `pydantic`、`httpx`：`numpy` 移入 `[server]`，`tzdata` 直接移除（`trade_client` 本身只 import `httpx`；`numpy` 仅验证码 OCR 需要；Windows 上 pandas 会自带 `tzdata`）
+- 删除 `numpy<2.4.0` 上限：该上限源于 numpy 2.4.0 被 PyPI 全量 yank（"Backward compatibility bug"），2.4.1 起已修复，numpy 2.5.5 下验证码推理实测正常
+- `onnx` 上限 `<1.22` 放宽为 `>=1.21`：原注释「1.22+ Windows wheel 跳过 cp313」不成立，1.21–1.23.2 在 Windows 均提供 `cp312-abi3` wheel，Python 3.11–3.14 实测可安装并 import
+- `pandas>=3.1` 放宽为 `>=2.3.3`：原注释「2.3.x 无 cp314 wheel」不成立，`pandas-2.3.3-cp314-cp314-win_amd64.whl` 存在；当前用到的 `read_csv`/`to_dict`/`.str.contains` 在 2.3.3 与 3.1.2 上均验证通过
+
+### 修复
+
+- 北京时区改用标准库固定偏移 `timezone(timedelta(hours=8))`（大陆自 1991 年起无夏令时，与 `Asia/Shanghai` 等价）：`easyths.models.operations` 导入不再依赖 tz 数据库，客户端未装 `tzdata` 的 Windows 环境下不再抛 `ZoneInfoNotFoundError`
+- 客户端安装下执行命令行入口（`easyths --version` 等）不再抛 `ModuleNotFoundError` 导入栈，改为提示命令行入口需要服务端版本并退出；服务端安装行为不变
+
 ## [2.0.10] - 2026-11-26
 
 针对银河证券持仓查询报「未找到子菜单资金股票」的问题（#33）：按当前使用账户的券商前缀选择持仓查询菜单名。

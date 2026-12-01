@@ -17,17 +17,29 @@ import sys
 import tomllib
 from pathlib import Path
 
-import structlog
-
 from easyths import __version__
-from easyths.api.app import TradingAPIApp
-from easyths.core import operation_registry
-from easyths.core.account_state import account_state
-from easyths.core.operation_queue import OperationQueue
-from easyths.core.tonghuashun_automator import TonghuashunAutomator
-from easyths.models.operations import Operation
-from easyths.utils import get_asset_path, project_config_instance
-from easyths.utils.logger import setup_logging
+
+# 命令行入口用于启动服务端，需要 [server] extra。客户端安装
+# （pip install easyths）下缺少这些依赖，直接提示而非抛导入栈。
+try:
+    import structlog
+
+    from easyths.api.app import TradingAPIApp
+    from easyths.core import operation_registry
+    from easyths.core.account_state import account_state
+    from easyths.core.operation_queue import OperationQueue
+    from easyths.core.tonghuashun_automator import TonghuashunAutomator
+    from easyths.models.operations import Operation
+    from easyths.utils import get_asset_path, project_config_instance
+    from easyths.utils.logger import setup_logging
+except ModuleNotFoundError as e:
+    print(
+        f"错误: 缺少服务端依赖 {e.name}，命令行入口需要完整服务端版本。\n"
+        "  安装服务端: pip install 'easyths[server]'\n"
+        "  仅需远程调用 API 时无需命令行入口: from easyths import TradeClient",
+        file=sys.stderr,
+    )
+    sys.exit(1)
 
 # 项目元信息
 PROJECT_NAME = "EasyTHS"

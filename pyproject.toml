@@ -17,7 +17,7 @@ index-url = "https://mirrors.aliyun.com/pypi/simple/"
 
 [project]
 name = "easyths"
-version = "2.0.10"
+version = "2.0.11"
 description = "同花顺交易自动化系统"
 authors = [
     { name = "noimank", email = "noimank@163.com" }
@@ -36,11 +36,9 @@ classifiers = [
 keywords = ["trading", "automation", "tonghuashun", "quantitative"]
 
 dependencies = [
-    # 客户端最小依赖（跨平台）
+    # 客户端最小依赖（跨平台）：trade_client 仅依赖 httpx 与标准库
     "pydantic>=2.10.0",
     "httpx>=0.28.0",
-    "numpy<2.4.0",
-    "tzdata>=2025.3",
 ]
 
 [project.optional-dependencies]
@@ -63,14 +61,14 @@ server = [
     "python-multipart>=0.0.12",
     "aiofiles>=24.1.0",
     "pillow>=12.0.0",
-    # pandas 2.3.x wheel 仅到 cp313，声明范围含 3.14 须用 3.x
-    "pandas>=3.1",
+    "pandas>=2.3.3",
     "tabulate>=0.9.0",
     "python-dateutil>=2.8.2",
     "pyperclip>=1.11.0",
     "mss>=10.1.0",
-    # onnx 1.22+ Windows wheel 跳过 cp313（cp312→cp314），1.21.x 是唯一覆盖 3.11–3.14 的版本线
-    "onnx>=1.21,<1.22",
+    # 不设上限：实际下限由 pandas / onnx / onnxruntime 各自的 numpy 约束决定
+    "numpy",
+    "onnx>=1.21",
     # onnxruntime 1.25 起才提供 cp314 wheel
     "onnxruntime>=1.25",
     "psutil>=7.1.3",

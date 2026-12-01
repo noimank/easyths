@@ -68,7 +68,6 @@ pip install -e ".[server]"
 
 - httpx - HTTP 客户端
 - pydantic - 数据验证
-- numpy / tzdata 等基础依赖
 
 **服务端完整安装 (`easyths[server]`) 额外包含：**
 
@@ -77,6 +76,7 @@ pip install -e ".[server]"
 - fastmcp - MCP 协议支持
 - pywinauto - Windows GUI 自动化
 - pywin32 - Windows API
+- numpy / pandas / onnx / onnxruntime 等数值与 OCR 依赖
 - 更多依赖请查看 [pyproject.toml](https://github.com/noimank/easyths/blob/main/pyproject.toml)
 
 ## 验证安装

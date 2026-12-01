@@ -14,15 +14,15 @@
 """
 
 import uuid
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from enum import StrEnum
 from typing import Any, Generic, TypeVar
-from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel, ConfigDict, Field, field_serializer
 
-#: 对外时间戳统一使用北京时间
-BEIJING_TZ = ZoneInfo("Asia/Shanghai")
+#: 对外时间戳统一使用北京时间。固定 UTC+8：大陆自 1991 年起不行使夏令时，
+#: 与 Asia/Shanghai 等价，且无需 tzdata（客户端安装保持最小依赖）
+BEIJING_TZ = timezone(timedelta(hours=8), "Asia/Shanghai")
 
 #: 对外时间戳格式（GUI 操作秒级精度足够）
 TIMESTAMP_FORMAT = "%Y-%m-%d %H:%M:%S"

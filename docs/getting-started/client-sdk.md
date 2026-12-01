@@ -22,7 +22,6 @@ uv add easyths
 
 - `httpx` - HTTP 客户端
 - `pydantic` - 数据验证
-- `numpy` / `tzdata` 等基础依赖
 
 ### 安装完整服务端（包含客户端）
 

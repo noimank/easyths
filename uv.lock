@@ -424,13 +424,11 @@ wheels = [
 
 [[package]]
 name = "easyths"
-version = "2.0.10"
+version = "2.0.11"
 source = { editable = "." }
 dependencies = [
     { name = "httpx" },
-    { name = "numpy" },
     { name = "pydantic" },
-    { name = "tzdata" },
 ]
 
 [package.optional-dependencies]
@@ -443,6 +441,7 @@ dev = [
     { name = "mkdocs-minify-plugin" },
     { name = "mss" },
     { name = "mypy" },
+    { name = "numpy" },
     { name = "onnx" },
     { name = "onnxruntime" },
     { name = "pandas" },
@@ -474,6 +473,7 @@ server = [
     { name = "fastapi" },
     { name = "fastmcp" },
     { name = "mss" },
+    { name = "numpy" },
     { name = "onnx" },
     { name = "onnxruntime" },
     { name = "pandas" },
@@ -503,10 +503,10 @@ requires-dist = [
     { name = "mkdocs-minify-plugin", marker = "extra == 'dev'", specifier = ">=0.8.0" },
     { name = "mss", marker = "extra == 'server'", specifier = ">=10.1.0" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.14.0" },
-    { name = "numpy", specifier = "<2.4.0" },
-    { name = "onnx", marker = "extra == 'server'", specifier = ">=1.21,<1.22" },
+    { name = "numpy", marker = "extra == 'server'" },
+    { name = "onnx", marker = "extra == 'server'", specifier = ">=1.21" },
     { name = "onnxruntime", marker = "extra == 'server'", specifier = ">=1.25" },
-    { name = "pandas", marker = "extra == 'server'", specifier = ">=3.1" },
+    { name = "pandas", marker = "extra == 'server'", specifier = ">=2.3.3" },
     { name = "pandas-stubs", marker = "extra == 'dev'" },
     { name = "pillow", marker = "extra == 'server'", specifier = ">=12.0.0" },
     { name = "pre-commit", marker = "extra == 'dev'", specifier = ">=4.0.1" },
@@ -527,7 +527,6 @@ requires-dist = [
     { name = "types-python-dateutil", marker = "extra == 'dev'" },
     { name = "types-pyyaml", marker = "extra == 'dev'" },
     { name = "types-tabulate", marker = "extra == 'dev'" },
-    { name = "tzdata", specifier = ">=2025.3" },
     { name = "uvicorn", extras = ["standard"], marker = "extra == 'server'", specifier = ">=0.32.0" },
     { name = "wsproto", marker = "extra == 'server'", specifier = ">=1.2" },
 ]
