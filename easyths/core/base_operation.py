@@ -332,6 +332,9 @@ class BaseOperation(ABC, Generic[Ps]):
                 return "BeginFailed失败提示", children
             elif "数据发送错误" in content:
                 return "数据发送错误提示", children
+            # https://github.com/noimank/easyths/issues/35 反馈
+            elif "ABPCall" in content:
+                return "ABPCall失败提示", children
             elif "委托确认" in content:
                 return "委托确认窗口", children
             else:
@@ -362,6 +365,7 @@ class BaseOperation(ABC, Generic[Ps]):
     def close_pop_dialog(self) -> None:
         """关闭弹窗
         该函数实现各种弹窗的关闭，实现多重弹窗窗口关闭，为每一个业务操作提供一个干净的待操作状态
+        各弹窗类型的处理分支刻意保持独立、不做合并，便于按弹窗类型定位与增补逻辑
         """
         flag = self.is_exist_pop_dialog()
         if not flag:
@@ -427,7 +431,10 @@ class BaseOperation(ABC, Generic[Ps]):
                 self.get_control_with_children(
                     pop_control, control_type="Button", auto_id="7"
                 ).click()
-            elif pop_dialog_title == "数据发送错误提示":
+            elif (
+                pop_dialog_title == "数据发送错误提示"
+                or pop_dialog_title == "ABPCall失败提示"
+            ):
                 self.get_control_with_children(
                     pop_control, control_type="Button", auto_id="1009"
                 ).click()
