@@ -1,7 +1,7 @@
 """结果契约单元测试：显式行装配、文本→数值转换、占位值为 null。"""
 
 import re
-from datetime import datetime
+from datetime import date, datetime
 
 import pandas as pd
 import pytest
@@ -136,6 +136,11 @@ def test_order_row_assembles():
     )
     assert historical.order_date == "20260822"
     assert historical.contract_no == "123456"
+
+
+def test_historical_row_falls_back_to_today_without_order_date():
+    historical = HistoricalCommissionQueryOperation().parse_historical_row(_order_raw())
+    assert historical.order_date == date.today().strftime("%Y%m%d")
 
 
 def test_condition_order_row_assembles():

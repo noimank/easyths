@@ -1,4 +1,5 @@
 import time
+from datetime import date
 from typing import Any
 
 from easyths.core import BaseOperation
@@ -19,7 +20,9 @@ class HistoricalCommissionQueryOperation(BaseOperation[HistoricalQueryParams]):
     def parse_historical_row(self, record: dict[str, Any]) -> HistoricalOrderRow:
         """剪贴板历史委托记录 → 行模型（显式字段装配，列名差异在此适配）"""
         return HistoricalOrderRow(
-            order_date=record["委托日期"],
+            order_date=record.get(
+                "委托日期", date.today().strftime("%Y%m%d")
+            ),  # 当日查询，软件没有委托日期字段，默认回退当天日期，可接受
             order_time=record["委托时间"],
             stock_code=record["证券代码"],
             stock_name=record["证券名称"],
